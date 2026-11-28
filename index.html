@@ -2,257 +2,43 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Fifth Bloom: beleza e autocuidado.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Fifth Bloom | Beleza e autocuidado</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
-<style>
-:root{--petala:#f3c9d0;--rosa:#c4677a;--ameixa:#3a1f2b;--salvia:#5f7a65;--fundo:#fffafb;--borda:#f0dde1}
-*{box-sizing:border-box;margin:0}
-body{font-family:Inter,system-ui,sans-serif;background:var(--fundo);color:var(--ameixa);line-height:1.5}
-a{color:inherit}
-.top{background:var(--ameixa);color:#fff;text-align:center;font-size:13px;padding:8px}
-header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--borda);display:flex;align-items:center;gap:6px 14px;padding:10px 16px;flex-wrap:wrap}
-.logo{font-family:"Playfair Display",serif;font-size:26px;font-weight:600;color:var(--salvia);text-decoration:none;margin-right:auto}
-nav{display:none;width:100%;flex-direction:column;order:9}
-nav.open{display:flex}
-nav a,.act{padding:10px 4px;text-decoration:none;font:inherit;font-weight:500;background:none;border:0;color:inherit;cursor:pointer}
-.acts{display:flex;align-items:center;gap:10px;font-size:14px}
-.n{background:var(--petala);border-radius:99px;padding:1px 9px;font-weight:600}
-#burger{font-size:22px}
-@media(min-width:800px){nav{display:flex;flex-direction:row;width:auto;gap:18px;order:0}#burger{display:none}}
-.wrap{max-width:1000px;margin:0 auto;padding:28px 16px 40px}
-h1,h2{font-family:"Playfair Display",serif;font-weight:600;line-height:1.2}
-h2{font-size:28px;margin-bottom:16px}
-.hero{background:linear-gradient(160deg,var(--petala),#fde9ec);padding:56px 20px;text-align:center}
-.hero h1{font-size:clamp(32px,7vw,52px);max-width:640px;margin:0 auto 12px}
-.hero p{max-width:480px;margin:0 auto 22px}
-.btn{display:inline-block;background:var(--ameixa);color:#fff;border:0;border-radius:6px;padding:12px 22px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
-.btn:hover{background:var(--rosa)}
-.btn:disabled{opacity:.6}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:14px}
-.card{background:#fff;border:1px solid var(--borda);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:4px}
-.pic{background:var(--petala);border-radius:8px;height:110px;display:grid;place-items:center;font-size:44px}
-.card h3{font-size:15px;margin-top:6px}
-.card small,.muted{color:#7d6a72}
-.card .btn{margin-top:auto;padding:9px;font-size:14px}
-.in{width:100%;padding:12px;border:1px solid var(--borda);border-radius:6px;font:inherit;margin:6px 0 12px;background:#fff}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.chip{border:1px solid var(--borda);background:#fff;border-radius:99px;padding:7px 15px;font:inherit;cursor:pointer}
-.chip.on{background:var(--ameixa);color:#fff}
-.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--borda)}
-.row .pic{height:52px;width:52px;font-size:26px;flex:none}
-.grow{flex:1}
-.qty{display:flex;align-items:center;gap:10px}
-.qty button{width:30px;height:30px;border-radius:50%;border:1px solid var(--borda);background:#fff;font-size:18px;cursor:pointer}
-.sum{display:flex;justify-content:space-between;font-size:20px;padding:16px 0 4px}
-.auth{max-width:420px}
-form label{display:block;font-weight:500;font-size:14px}
-.msg{padding:10px 12px;border-radius:6px;background:#fde8e8;color:#8a2c2c;margin-bottom:12px;font-size:14px}
-.msg.ok{background:#e6f2e8;color:#2d5a37}
-.msg[hidden],[hidden]{display:none!important}
-footer{text-align:center;padding:24px;color:#7d6a72;font-size:13px;border-top:1px solid var(--borda)}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ameixa);color:#fff;padding:11px 18px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;font-size:14px}
-#toast.show{opacity:1}
-:focus-visible{outline:2px solid var(--rosa);outline-offset:2px}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="top">Frete grátis em compras acima de R$149</div>
-<header>
-  <a class="logo" href="#inicio">Fifth Bloom</a>
-  <nav id="nav">
-    <a href="#inicio">Início</a>
-    <a href="#produtos">Produtos</a>
-    <a href="#sacola">Sacola</a>
-  </nav>
-  <div class="acts">
-    <a class="act" id="srch" href="#produtos" aria-label="Pesquisar produtos">Pesquisar</a>
-    <a class="act" href="#sacola" aria-label="Sacola">Sacola <span class="n" id="cnt">0</span></a>
-    <a class="act" id="login" href="#entrar">Entrar</a>
-    <span id="hi"></span>
-    <button class="act" id="out" hidden>Sair</button>
-  </div>
-  <button class="act" id="burger" aria-label="Abrir menu">☰</button>
-</header>
-<main id="app"></main>
-<footer>© <span id="ano"></span> Fifth Bloom. Todos os direitos reservados.</footer>
-<div id="toast"></div>
+<div id="topo"></div>
+<main>
+  <section class="hero">
+    <h1>Beleza que floresce de dentro para fora.</h1>
+    <p>Maquiagem e autocuidado para realçar o que te faz única.</p>
+    <a class="btn" href="produtos.html">Comprar agora »</a>
+  </section>
+  <section class="secao faixa">
+    <h2>Mais amados</h2>
+    <div id="mais-amados" class="grade"></div>
+    <p style="text-align:center;margin-top:16px"><a href="produtos.html"><b>VER TODOS OS PRODUTOS →</b></a></p>
+  </section>
+  <section class="promo" id="promocoes">
+    <div class="promo-oferta">
+      <h3>Promoções</h3>
+      <h3 style="font-size:32px;margin:10px 0">Até 30% off</h3>
+      <p>em produtos selecionados</p>
+      <a class="btn escuro" href="produtos.html" style="margin-top:14px">Aproveitar »</a>
+    </div>
+    <div class="beneficios">
+      <div><b>FRETE GRÁTIS</b><br>Em compras acima de R$149</div>
+      <div><b>BELEZA COM PROPÓSITO</b><br>Produtos cruelty free</div>
+      <div><b>COMPRA SEGURA</b><br>Seus dados protegidos</div>
+    </div>
+  </section>
+</main>
+<div id="rodape"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script>
-const SUPABASE_URL = "https://weinhevekzgvjshuaews.supabase.co";
-const SUPABASE_KEY = "sb_publishable_u_fVxw6ybnlGlPQBnj6ikw_YcoM9M7I";
-
-let sb = null, user = null;
-try { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); }
-catch (e) { console.error("Supabase não carregou:", e); }
-
-const P = [
-  {id:1, n:"Base Cremosa Bloom", c:"Rosto", p:89.9, e:"🧴"},
-  {id:2, n:"Blush Pétala", c:"Rosto", p:49.9, e:"🌸"},
-  {id:3, n:"Batom Rosa Chá", c:"Lábios", p:39.9, e:"💄"},
-  {id:4, n:"Gloss Orvalho", c:"Lábios", p:34.9, e:"✨"},
-  {id:5, n:"Máscara de Cílios", c:"Olhos", p:44.9, e:"👁️"},
-  {id:6, n:"Paleta Jardim", c:"Olhos", p:79.9, e:"🎨"},
-  {id:7, n:"Sérum Hidratante", c:"Cuidados", p:96.9, e:"💧"},
-  {id:8, n:"Protetor Solar FPS 50", c:"Cuidados", p:59.9, e:"☀️"}
-];
-const cats = ["Todos","Rosto","Lábios","Olhos","Cuidados"];
-let cat = "Todos", term = "";
-
-const $ = s => document.querySelector(s);
-const app = $("#app");
-const money = v => v.toLocaleString("pt-BR", {style:"currency", currency:"BRL"});
-
-function loadCart(){ try { return JSON.parse(localStorage.getItem("fb-cart")) || {}; } catch(e){ return {}; } }
-let cart = loadCart();
-function save(){
-  try { localStorage.setItem("fb-cart", JSON.stringify(cart)); } catch(e){}
-  $("#cnt").textContent = Object.values(cart).reduce((a,b)=>a+b, 0);
-}
-function toast(t){
-  const el = $("#toast"); el.textContent = t; el.classList.add("show");
-  clearTimeout(toast.t); toast.t = setTimeout(()=>el.classList.remove("show"), 2200);
-}
-function say(el, t, ok){ el.textContent = t; el.className = "msg" + (ok ? " ok" : ""); el.hidden = false; }
-function tr(err){
-  const m = (err && err.message || "").toLowerCase();
-  if (m.includes("invalid login")) return "E-mail ou senha incorretos.";
-  if (m.includes("already")) return "Este e-mail já está cadastrado. Tente entrar.";
-  if (m.includes("not confirmed")) return "Confirme seu e-mail antes de entrar.";
-  if (m.includes("at least")) return "A senha precisa ter pelo menos 6 caracteres.";
-  if (m.includes("invalid email") || m.includes("is invalid")) return "Digite um e-mail válido.";
-  if (m.includes("rate limit")) return "Muitas tentativas. Aguarde um pouco.";
-  if (m.includes("fetch") || m.includes("network")) return "Sem conexão com o servidor. Verifique a internet.";
-  return err && err.message ? "Erro: " + err.message : "Não foi possível concluir. Tente de novo.";
-}
-
-/* ---------- Telas ---------- */
-const card = p => `<article class="card"><div class="pic">${p.e}</div><h3>${p.n}</h3><small>${p.c}</small><b>${money(p.p)}</b><button class="btn" data-add="${p.id}">Adicionar</button></article>`;
-
-function home(){
-  app.innerHTML = `<section class="hero"><h1>Beleza que floresce em você</h1><p>Maquiagem e cuidados para o seu dia a dia, escolhidos com carinho.</p><a class="btn" href="#produtos">Ver produtos</a></section>
-  <section class="wrap"><h2>Destaques</h2><div class="grid">${P.slice(0,4).map(card).join("")}</div></section>`;
-}
-
-function products(){
-  app.innerHTML = `<section class="wrap"><h2>Produtos</h2>
-  <input id="q" class="in" type="search" placeholder="Pesquisar produtos" aria-label="Pesquisar produtos">
-  <div class="chips">${cats.map(c=>`<button class="chip${c===cat?" on":""}" data-chip="${c}">${c}</button>`).join("")}</div>
-  <div id="grid" class="grid"></div><p id="none" class="muted"></p></section>`;
-  $("#q").value = term;
-  list();
-}
-function list(){
-  const t = term.trim().toLowerCase();
-  const r = P.filter(p => (cat==="Todos" || p.c===cat) && p.n.toLowerCase().includes(t));
-  $("#grid").innerHTML = r.map(card).join("");
-  $("#none").textContent = r.length ? "" : "Nenhum produto encontrado.";
-}
-
-function bag(){
-  const ids = Object.keys(cart).filter(i => cart[i] > 0);
-  if (!ids.length){
-    app.innerHTML = `<section class="wrap"><h2>Sua sacola</h2><p class="muted" style="margin-bottom:16px">Sua sacola está vazia.</p><a class="btn" href="#produtos">Escolher produtos</a></section>`;
-    return;
-  }
-  let total = 0;
-  const rows = ids.map(i => {
-    const p = P.find(x => x.id == i), s = p.p * cart[i]; total += s;
-    return `<div class="row"><span class="pic">${p.e}</span><div class="grow"><b>${p.n}</b><br><small>${money(p.p)}</small></div><div class="qty"><button data-dec="${i}" aria-label="Diminuir">−</button><span>${cart[i]}</span><button data-inc="${i}" aria-label="Aumentar">+</button></div></div>`;
-  }).join("");
-  app.innerHTML = `<section class="wrap"><h2>Sua sacola</h2>${rows}
-  <div class="sum"><span>Total</span><b>${money(total)}</b></div>
-  <p class="muted" style="margin-bottom:16px">Frete: ${total>=149 ? "grátis" : "calculado no pedido"}</p>
-  <button class="btn" id="buy">Finalizar compra</button></section>`;
-}
-
-function auth(){
-  app.innerHTML = `<section class="wrap auth"><h2>Sua experiência começa aqui</h2>
-  <div class="chips"><button class="chip on" data-tab="l">Entrar</button><button class="chip" data-tab="c">Criar conta</button></div>
-  <form id="fl"><label>E-mail<input class="in" id="le" type="email" autocomplete="email" required></label>
-  <label>Senha<input class="in" id="lp" type="password" autocomplete="current-password" required></label>
-  <p class="msg" hidden></p><button class="btn">Entrar</button></form>
-  <form id="fc" hidden><label>Nome completo<input class="in" id="cn" type="text" autocomplete="name" required></label>
-  <label>E-mail<input class="in" id="ce" type="email" autocomplete="email" required></label>
-  <label>Senha (mínimo de 6 caracteres)<input class="in" id="cp" type="password" autocomplete="new-password" minlength="6" required></label>
-  <label>Confirme sua senha<input class="in" id="cc" type="password" autocomplete="new-password" minlength="6" required></label>
-  <p class="msg" hidden></p><button class="btn">Criar conta</button></form></section>`;
-}
-
-/* ---------- Rotas ---------- */
-const routes = {inicio:home, produtos:products, sacola:bag, entrar:auth};
-function route(){
-  const h = (location.hash || "#inicio").slice(1);
-  $("#nav").classList.remove("open");
-  (routes[h] || home)();
-  window.scrollTo(0, 0);
-}
-window.addEventListener("hashchange", route);
-
-/* ---------- Eventos ---------- */
-document.addEventListener("click", e => {
-  const t = e.target.closest("button,a"); if (!t) return;
-  const d = t.dataset;
-  if (d.add){ cart[d.add] = (cart[d.add]||0) + 1; save(); toast("Adicionado à sacola"); }
-  else if (d.inc){ cart[d.inc]++; save(); bag(); }
-  else if (d.dec){ cart[d.dec]--; if (cart[d.dec] <= 0) delete cart[d.dec]; save(); bag(); }
-  else if (d.chip){ cat = d.chip; products(); }
-  else if (d.tab){
-    document.querySelectorAll("[data-tab]").forEach(x => x.classList.toggle("on", x === t));
-    $("#fl").hidden = d.tab !== "l"; $("#fc").hidden = d.tab !== "c";
-  }
-  else if (t.id === "buy"){
-    if (!user){ toast("Entre na sua conta para finalizar."); location.hash = "#entrar"; }
-    else { cart = {}; save(); toast("Pedido recebido. Obrigada pela compra!"); bag(); }
-  }
-  else if (t.id === "out"){ sb && sb.auth.signOut().then(() => { location.hash = "#inicio"; }); }
-  else if (t.id === "burger"){ $("#nav").classList.toggle("open"); }
-  else if (t.id === "srch" && location.hash === "#produtos"){ const q = $("#q"); q && q.focus(); }
-});
-document.addEventListener("input", e => { if (e.target.id === "q"){ term = e.target.value; list(); } });
-
-document.addEventListener("submit", async e => {
-  e.preventDefault();
-  const f = e.target, m = f.querySelector(".msg"), b = f.querySelector(".btn");
-  if (!sb){ say(m, "A conexão com o Supabase não carregou. Recarregue a página."); return; }
-  b.disabled = true;
-  const depois = () => setTimeout(() => { location.hash = Object.keys(cart).length ? "#sacola" : "#inicio"; }, 700);
-  try {
-    if (f.id === "fl"){
-      const {error} = await sb.auth.signInWithPassword({email:$("#le").value.trim(), password:$("#lp").value});
-      if (error) throw error;
-      say(m, "Login realizado com sucesso!", true); depois();
-    } else {
-      if ($("#cp").value !== $("#cc").value) throw {message:"As senhas não são iguais."};
-      const {data, error} = await sb.auth.signUp({
-        email:$("#ce").value.trim(), password:$("#cp").value,
-        options:{data:{full_name:$("#cn").value.trim()}}
-      });
-      if (error) throw error;
-      if (data.session){ say(m, "Cadastro realizado! Você já está conectada.", true); depois(); }
-      else say(m, "Cadastro realizado! Confirme seu e-mail para entrar.", true);
-    }
-  } catch (err){ console.error(err); say(m, tr(err)); }
-  b.disabled = false;
-});
-
-/* ---------- Usuário ---------- */
-function setUser(u){
-  user = u;
-  const n = u ? (u.user_metadata && u.user_metadata.full_name || u.email.split("@")[0]) : "";
-  $("#hi").textContent = u ? "Olá, " + n.split(" ")[0] + "!" : "";
-  $("#login").hidden = !!u; $("#out").hidden = !u;
-}
-if (sb){
-  sb.auth.getSession().then(({data}) => setUser(data.session ? data.session.user : null));
-  sb.auth.onAuthStateChange((_ev, s) => setUser(s ? s.user : null));
-}
-
-$("#ano").textContent = new Date().getFullYear();
-save();
-route();
-</script>
+<script src="supabase-config.js"></script>
+<script src="js/script.js"></script>
+<script src="js/auth.js"></script>
 </body>
 </html>
