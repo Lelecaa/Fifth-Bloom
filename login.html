@@ -1,89 +1,62 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Fifth Bloom — beleza e autocuidado.">
-  <title>Entrar ou cadastrar | Fifth Bloom</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrar ou cadastrar | Fifth Bloom</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
-<body >
-
-    <div class="top-bar">FRETE GRÁTIS em compras acima de R$149</div>
-    <header class="header">
-      <div class="header-container">
-        <a href="fifth.html" class="logo"><img src="assets/Fifth.png" alt="Logo Fifth Bloom"></a>
-        <nav class="main-nav" id="main-nav"><a class="nav-link " href="fifth.html">Início</a>
-<a class="nav-link " href="produtos.html">Produtos</a>
-<a class="nav-link " href="lancamentos.html">Lançamentos</a>
-<a class="nav-link " href="promocoes.html">Promoções</a>
-<a class="nav-link " href="sobre.html">Sobre nós</a></nav>
-        <div class="header-actions">
-          <a class="header-action" href="produtos.html" aria-label="Pesquisar produtos">⌕ <span>Pesquisar</span></a>
-          <a class="header-action cart-link" href="carrinho.html" aria-label="Carrinho">♧ <span class="cart-count">0</span></a>
-          <a class="header-action" data-auth-link href="login.html">Entrar</a>
-          <span class="user-greeting" data-user-name></span>
-          <button class="text-button" data-logout hidden>Sair</button>
-        </div>
-        <button class="hamburguer" id="btn-menu" aria-label="Abrir menu" aria-expanded="false">☰</button>
-      </div>
-    </header>
-
-
+<body>
+<div id="topo"></div>
 <main class="auth-page">
   <section class="auth-card">
-    <div class="auth-brand"><span class="eyebrow">BEM-VINDA À FIFTH BLOOM</span><h1>Sua experiência começa aqui.</h1><p>Entre na sua conta ou crie seu cadastro para continuar.</p></div>
+    <h1>Olá!</h1>
+    <p>Para continuar, entre ou crie sua conta</p>
     <div class="auth-tabs">
       <button type="button" class="tab-button active" data-show-form="login-panel">Entrar</button>
       <button type="button" class="tab-button" data-show-form="signup-panel">Criar conta</button>
     </div>
     <div class="auth-panel" id="login-panel">
-      <h2>Entrar na conta</h2>
       <form id="login-form" class="auth-form">
-        <label for="login-email">E-mail</label><input id="login-email" type="email" autocomplete="email" placeholder="seuemail@exemplo.com" required>
+        <label for="login-email">E-mail</label>
+        <input id="login-email" type="email" autocomplete="email" required>
         <label for="login-password">Senha</label>
-        <div class="password-field"><input id="login-password" type="password" autocomplete="current-password" required><button type="button" data-toggle-password="#login-password">Mostrar</button></div>
+        <div class="password-field">
+          <input id="login-password" type="password" autocomplete="current-password" required>
+          <button type="button" data-toggle-password="#login-password">Mostrar</button>
+        </div>
         <p class="form-message" hidden></p>
-        <button class="primary-button full-button" type="submit">Entrar</button>
+        <button class="primary-button" type="submit">Entrar</button>
       </form>
       <p class="auth-switch">Ainda não tem conta? <button type="button" data-show-form="signup-panel">Cadastre-se</button></p>
     </div>
     <div class="auth-panel" id="signup-panel" hidden>
-      <h2>Criar cadastro</h2>
       <form id="signup-form" class="auth-form">
-        <label for="signup-name">Nome completo</label><input id="signup-name" type="text" autocomplete="name" placeholder="Como podemos chamar você?" required>
-        <label for="signup-email">E-mail</label><input id="signup-email" type="email" autocomplete="email" placeholder="seuemail@exemplo.com" required>
+        <label for="signup-name">Nome completo</label>
+        <input id="signup-name" type="text" autocomplete="name" required>
+        <label for="signup-email">E-mail</label>
+        <input id="signup-email" type="email" autocomplete="email" required>
         <label for="signup-password">Senha (mínimo de 6 caracteres)</label>
-        <div class="password-field"><input id="signup-password" type="password" autocomplete="new-password" required minlength="6"><button type="button" data-toggle-password="#signup-password">Mostrar</button></div>
-        <label for="signup-confirm-password">Confirme sua senha</label><input id="signup-confirm-password" type="password" autocomplete="new-password" required minlength="6">
+        <div class="password-field">
+          <input id="signup-password" type="password" autocomplete="new-password" minlength="6" required>
+          <button type="button" data-toggle-password="#signup-password">Mostrar</button>
+        </div>
+        <label for="signup-confirm-password">Confirme sua senha</label>
+        <input id="signup-confirm-password" type="password" autocomplete="new-password" minlength="6" required>
         <p class="form-message" hidden></p>
-        <button class="primary-button full-button" type="submit">Criar conta</button>
+        <button class="primary-button" type="submit">Criar conta</button>
       </form>
       <p class="auth-switch">Já tem cadastro? <button type="button" data-show-form="login-panel">Entrar</button></p>
     </div>
-    <a href="fifth.html" class="back-link">← Voltar para a loja</a>
+    <a href="index.html" class="back-link">← Voltar para a loja</a>
   </section>
 </main>
+<div id="rodape"></div>
 
-
-    <footer class="footer">
-      <div class="footer-container">
-        <div><h3>NEWSLETTER</h3><p>Receba novidades e promoções da Fifth Bloom.</p></div>
-        <div><h3>SIGA A FIFTH BLOOM</h3><p>Beleza, cuidado e inspiração em cada detalhe.</p></div>
-        <div><h3>ATENDIMENTO</h3><p>Uma experiência pensada para você.</p></div>
-      </div>
-      <div class="footer-bottom">© <span id="ano"></span> Fifth Bloom. Todos os direitos reservados.</div>
-    </footer>
-
-
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-    <script src="supabase-config.js"></script>
-    <script src="js/auth.js"></script>
-    <script src="js/site.js"></script>
-
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="supabase-config.js"></script>
+<script src="js/script.js"></script>
+<script src="js/auth.js"></script>
 </body>
 </html>
