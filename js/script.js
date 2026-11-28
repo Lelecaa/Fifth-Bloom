@@ -34,7 +34,7 @@ const topo = $("#topo");
 if (topo) topo.innerHTML = `<div class="top-bar">FRETE GRÁTIS em compras acima de R$149</div>
 <header class="header"><div class="header-container">
 <a class="logo" href="index.html"><img src="assets/Fifth.png" alt="Fifth Bloom" onerror="this.replaceWith('Fifth Bloom')"></a>
-<nav class="main-nav" id="main-nav">${link("index.html","Início")}${link("produtos.html","Produtos")}<a class="nav-link" href="index.html#promocoes">Promoções</a></nav>
+<nav class="main-nav" id="main-nav">${link("index.html","Início")}${link("produtos.html","Produtos")}${link("lancamentos.html","Lançamentos")}<a class="nav-link" href="index.html#promocoes">Promoções</a>${link("sobre.html","Sobre nós")}
 <div class="header-actions"><a href="produtos.html#busca">⌕ Pesquisar</a><a href="carrinho.html">♧ <span class="cart-count">0</span></a>
 <a data-auth-link href="login.html">Entrar</a><span data-user-name></span><button class="text-button" data-logout hidden>Sair</button></div>
 <button class="hamburguer" id="btn-menu" aria-label="Abrir menu">☰</button></div></header>`;
@@ -53,10 +53,9 @@ const bm = $("#btn-menu"), nav = $("#main-nav");
 if (bm) bm.addEventListener("click", () => nav.classList.toggle("ativo"));
 
 // ----- Cartão de produto -----
-const card = p => `<article class="produto"><div class="foto">${p.img ? `<img src="assets/${p.img}" alt="${p.nome}">` : "🌸"}</div>
-<h3>${p.nome}</h3><p>${p.desc}</p><span class="preco">${dinheiro(p.preco)}</span><span class="estrelas">★★★★★ (120)</span>
+const card = p => `<article class="produto"><a href="produto.html?id=${p.id}"><div class="foto">${p.img ? `<img src="assets/${p.img}" alt="${p.nome}">` : "🌸"}</div>
+<h3>${p.nome}</h3></a><p>${p.desc}</p><span class="preco">${dinheiro(p.preco)}</span><span class="estrelas">★★★★★ (120)</span>
 <button class="btn" data-add="${p.id}">Adicionar ao carrinho »</button></article>`;
-
 // Página inicial: mais amados
 const ma = $("#mais-amados");
 if (ma) ma.innerHTML = PRODUTOS.filter(p => p.top).slice(0,4).map(card).join("");
@@ -136,3 +135,36 @@ document.addEventListener("click", e => {
 document.addEventListener("submit", e => {
   if (e.target.id === "newsletter"){ e.preventDefault(); e.target.reset(); aviso("Obrigada por se cadastrar!"); }
 });
+
+// ----- Lançamentos: mostra os 4 últimos produtos da lista -----
+const novos = $("#novos");
+if (novos) novos.innerHTML = PRODUTOS.slice(-4).map(card).join("");
+
+// ----- Página de um produto (lê o id que vem no endereço: produto.html?id=3) -----
+const det = $("#detalhe");
+if (det){
+  const p = PRODUTOS.find(x => x.id == new URLSearchParams(location.search).get("id"));
+  if (!p){
+    det.innerHTML = `<p style="margin-bottom:14px">Produto não encontrado.</p><a class="btn" href="produtos.html">Ver produtos</a>`;
+  } else {
+    document.title = p.nome + " | Fifth Bloom";
+    det.innerHTML = `<p class="migalha">Início › Produtos › ${p.cat} › ${p.nome}</p>
+    <div class="detalhe"><div class="foto grande">${p.img ? `<img src="assets/${p.img}" alt="${p.nome}">` : "🌸"}</div>
+    <div><h2 style="text-align:left">${p.nome}</h2><span class="estrelas">★★★★★ (120 avaliações)</span>
+    <p class="preco" style="font-size:22px;margin:8px 0 2px">${dinheiro(p.preco)}</p>
+    <p>ou 3x de ${dinheiro(p.preco / 3)} sem juros</p><hr>
+    <p>${p.desc}</p>
+    <ul class="lista"><li>Ilumina e revitaliza</li><li>Ação antioxidante</li><li>Ajuda na firmeza e elasticidade</li><li>Para todos os tipos de pele</li></ul>
+    <div class="comprar"><span class="qtd"><button id="menos">−</button> <span id="q">1</span> <button id="mais">+</button></span>
+    <button class="btn" id="add-det">Adicionar ao carrinho »</button></div>
+    <button class="btn-limpar" id="fav">Adicionar aos favoritos »</button></div></div>
+    <div class="selos"><span>Frete grátis acima de R$149</span><span>Enviamos para todo o Brasil</span><span>Compra segura e protegida</span></div>`;
+    let qtd = 1;
+    $("#menos").addEventListener("click", () => { if (qtd > 1) $("#q").textContent = --qtd; });
+    $("#mais").addEventListener("click", () => { $("#q").textContent = ++qtd; });
+    $("#add-det").addEventListener("click", () => {
+      const c = lerCarrinho(); c[p.id] = (c[p.id] || 0) + qtd; salvarCarrinho(c); aviso("Adicionado ao carrinho!");
+    });
+    $("#fav").addEventListener("click", () => aviso("Adicionado aos favoritos!"));
+  }
+}
