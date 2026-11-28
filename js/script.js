@@ -1,247 +1,138 @@
 
-/* =========================================================
-   FIFTH BLOOM — SCRIPT.JS
+const PRODUTOS = [
+  {id:1, nome:"Base Velvet Skin", desc:"Base de cobertura leve a média com acabamento natural e aveludado.", preco:89.9, cat:"Maquiagem"},
+  {id:2, nome:"Blush Rosa Pétale", desc:"Blush de acabamento delicado e natural, inspirado na suavidade das pétalas de flores.", preco:79.9, cat:"Maquiagem"},
+  {id:3, nome:"Lumière Gloss", desc:"Gloss labial com brilho sofisticado e textura confortável.", preco:109.9, cat:"Maquiagem"},
+  {id:4, nome:"Máscara Fleurs d’Or", desc:"Máscara para cílios com efeito alongador e volumoso.", preco:45.9, cat:"Maquiagem"},
+  {id:5, nome:"Crème Bloom Suprême", desc:"Hidratante corporal premium com nutrição intensa e fragrância sofisticada.", preco:129.9, cat:"Hidratantes"},
+  {id:6, nome:"Esfoliante Corporal", desc:"Remove células mortas e impurezas, deixando a pele mais lisa e uniforme.", preco:109.9, cat:"Corpo", top:1},
+  {id:7, nome:"Sun Bloom FPS 50", desc:"Protetor solar corporal com toque leve e hidratação prolongada.", preco:69.9, cat:"Corpo"},
+  {id:8, nome:"Creme Antidade", desc:"Creme facial que suaviza linhas finas e melhora a elasticidade da pele.", preco:89.9, cat:"Skincare", top:1},
+  {id:9, nome:"Óleo Facial", desc:"Fórmula leve e iluminadora que proporciona um glow sutil e elegante.", preco:39.9, cat:"Skincare", top:1},
+  {id:10, nome:"Sérum Ouro", desc:"Sérum nutritivo com ação antioxidante que ajuda a restaurar a vitalidade da pele.", preco:49.9, cat:"Skincare", top:1}
+];
 
-   Este arquivo controla a interatividade do site.
-   Aqui são programadas ações como cliques, pesquisas,
-   filtros e mensagens para o usuário.
-   ========================================================= */
+const $ = s => document.querySelector(s);
+const dinheiro = v => v.toLocaleString("pt-BR", {style:"currency", currency:"BRL"});
 
-
-/* 1. CONFIRMAÇÃO DE CARREGAMENTO */
-
-console.log("Fifth Bloom carregado com sucesso!");
-
-
-// 2. MENU PARA CELULARES
-
-// Seleciona o botão do menu e a navegação.
-const btnMenu = document.getElementById("btn-menu");
-const mainNav = document.getElementById("main-nav");
-
-// Verifica se os elementos existem na página.
-if (btnMenu && mainNav) {
-
-    // Executa uma ação quando o botão é clicado.
-    btnMenu.addEventListener("click", function () {
-
-        // Adiciona ou remove a classe que mostra o menu.
-        mainNav.classList.toggle("ativo");
-
-        // Verifica se o menu está aberto.
-        const menuAberto = mainNav.classList.contains("ativo");
-
-        // Altera o ícone conforme o estado do menu.
-        btnMenu.innerHTML = menuAberto
-            ? '<i class="fa-solid fa-xmark"></i>'
-            : '<i class="fa-solid fa-bars"></i>';
-
-        // Atualiza o texto acessível do botão.
-        btnMenu.setAttribute(
-            "aria-label",
-            menuAberto ? "Fechar menu" : "Abrir menu"
-        );
-    });
+// ----- Carrinho (fica guardado no navegador) -----
+function lerCarrinho(){ try { return JSON.parse(localStorage.getItem("fb-carrinho")) || {}; } catch(e){ return {}; } }
+function salvarCarrinho(c){
+  try { localStorage.setItem("fb-carrinho", JSON.stringify(c)); } catch(e){}
+  const n = Object.values(c).reduce((a,b) => a+b, 0);
+  document.querySelectorAll(".cart-count").forEach(el => el.textContent = n);
+}
+function aviso(t){
+  const el = $("#aviso"); el.textContent = t; el.classList.add("show");
+  clearTimeout(aviso.t); aviso.t = setTimeout(() => el.classList.remove("show"), 2200);
 }
 
+// ----- Cabeçalho e rodapé iguais em todas as páginas -----
+const pagina = location.pathname.split("/").pop() || "index.html";
+const link = (h, t) => `<a class="nav-link ${pagina===h ? "atual" : ""}" href="${h}">${t}</a>`;
+const topo = $("#topo");
+if (topo) topo.innerHTML = `<div class="top-bar">FRETE GRÁTIS em compras acima de R$149</div>
+<header class="header"><div class="header-container">
+<a class="logo" href="index.html"><img src="assets/Fifth.png" alt="Fifth Bloom" onerror="this.replaceWith('Fifth Bloom')"></a>
+<nav class="main-nav" id="main-nav">${link("index.html","Início")}${link("produtos.html","Produtos")}<a class="nav-link" href="index.html#promocoes">Promoções</a></nav>
+<div class="header-actions"><a href="produtos.html#busca">⌕ Pesquisar</a><a href="carrinho.html">♧ <span class="cart-count">0</span></a>
+<a data-auth-link href="login.html">Entrar</a><span data-user-name></span><button class="text-button" data-logout hidden>Sair</button></div>
+<button class="hamburguer" id="btn-menu" aria-label="Abrir menu">☰</button></div></header>`;
+const rodape = $("#rodape");
+if (rodape) rodape.innerHTML = `<footer class="footer"><div class="footer-container">
+<div><h3>Newsletter</h3><p>Receba novidades e promoções exclusivas</p><form id="newsletter"><input type="email" placeholder="Seu e-mail" aria-label="Seu e-mail" required><button class="btn">→</button></form></div>
+<div><h3>Siga a Fifth Bloom</h3><p>Instagram, TikTok, YouTube e Pinterest</p></div>
+<div><h3>Formas de pagamento</h3><p>Visa, Mastercard, Pix, Amex e Apple Pay</p></div></div>
+<div class="footer-bottom">© <span id="ano"></span> Fifth Bloom. Todos os direitos reservados.</div></footer>`;
+document.body.insertAdjacentHTML("beforeend", '<div id="aviso"></div>');
+const ano = $("#ano"); if (ano) ano.textContent = new Date().getFullYear();
+salvarCarrinho(lerCarrinho());
 
-// 3. ABRIR E FECHAR A PESQUISA
+// Menu do celular
+const bm = $("#btn-menu"), nav = $("#main-nav");
+if (bm) bm.addEventListener("click", () => nav.classList.toggle("ativo"));
 
-// Seleciona os elementos da área de pesquisa.
-const btnSearch = document.getElementById("btn-search");
-const searchArea = document.getElementById("search-area");
-const searchInput = document.getElementById("search-input");
+// ----- Cartão de produto -----
+const card = p => `<article class="produto"><div class="foto">${p.img ? `<img src="assets/${p.img}" alt="${p.nome}">` : "🌸"}</div>
+<h3>${p.nome}</h3><p>${p.desc}</p><span class="preco">${dinheiro(p.preco)}</span><span class="estrelas">★★★★★ (120)</span>
+<button class="btn" data-add="${p.id}">Adicionar ao carrinho »</button></article>`;
 
-if (btnSearch && searchArea) {
+// Página inicial: mais amados
+const ma = $("#mais-amados");
+if (ma) ma.innerHTML = PRODUTOS.filter(p => p.top).slice(0,4).map(card).join("");
 
-    btnSearch.addEventListener("click", function () {
-
-        // Alterna a visibilidade da área de pesquisa.
-        searchArea.classList.toggle("visible");
-
-        // Coloca o cursor no campo quando a pesquisa abre.
-        if (searchArea.classList.contains("visible") && searchInput) {
-            searchInput.focus();
-        }
-    });
-}
-
-
-// 4. PESQUISAR PRODUTOS
-
-// Seleciona todos os cartões de produtos da página.
-const productCards = document.querySelectorAll(".product-card");
-
-// Seleciona o botão de pesquisa.
-const searchSubmit = document.getElementById("search-submit");
-
-// Seleciona o espaço onde aparece o resultado da pesquisa.
-const searchFeedback = document.getElementById("search-feedback");
-
-// Função responsável por procurar os produtos.
-function pesquisarProdutos() {
-
-    // Obtém o texto digitado e transforma em letras minúsculas.
-    const termo = searchInput.value.trim().toLowerCase();
-
-    // Conta quantos produtos correspondem à pesquisa.
-    let encontrados = 0;
-
-    productCards.forEach(function (card) {
-
-        // Obtém o nome do produto.
-        const nome = card.dataset.name || "";
-
-        // Verifica se o nome contém o texto pesquisado.
-        const corresponde = nome.toLowerCase().includes(termo);
-
-        // Mostra ou esconde o produto.
-        card.classList.toggle("hidden", !corresponde);
-
-        if (corresponde) {
-            encontrados++;
-        }
-    });
-
-    // Exibe uma mensagem com o resultado.
-    if (searchFeedback) {
-
-        if (termo === "") {
-            searchFeedback.textContent = "";
-        } else if (encontrados === 0) {
-            searchFeedback.textContent = "Nenhum produto encontrado.";
-        } else {
-            searchFeedback.textContent =
-                encontrados + " produto(s) encontrado(s).";
-        }
+// ----- Página de produtos: busca e filtros -----
+const lista = $("#lista-produtos");
+if (lista){
+  let cat = "", faixas = [], busca = "";
+  const FAIXAS = [[0,50],[50,100],[100,1e9]];
+  const desenhar = () => {
+    const r = PRODUTOS.filter(p =>
+      (!cat || (cat === "top" ? p.top : p.cat === cat)) &&
+      (!faixas.length || faixas.some(i => p.preco >= FAIXAS[i][0] && p.preco < FAIXAS[i][1])) &&
+      p.nome.toLowerCase().includes(busca));
+    lista.innerHTML = r.map(card).join("");
+    $("#vazio").textContent = r.length ? "" : "Nenhum produto encontrado.";
+    document.querySelectorAll(".cat").forEach(b => b.classList.toggle("on", b.dataset.cat === cat));
+  };
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".cat");
+    if (b){ cat = cat === b.dataset.cat ? "" : b.dataset.cat; desenhar(); }
+    if (e.target.id === "limpar"){
+      cat = ""; faixas = []; busca = ""; $("#busca").value = "";
+      document.querySelectorAll("[data-faixa]").forEach(c => c.checked = false); desenhar();
     }
+  });
+  document.addEventListener("change", e => {
+    if (e.target.dataset.faixa !== undefined){
+      faixas = [...document.querySelectorAll("[data-faixa]:checked")].map(c => +c.dataset.faixa); desenhar();
+    }
+  });
+  $("#busca").addEventListener("input", e => { busca = e.target.value.trim().toLowerCase(); desenhar(); });
+  if (location.hash === "#busca") $("#busca").focus();
+  desenhar();
 }
 
-// Executa a pesquisa ao clicar no botão.
-if (searchSubmit && searchInput) {
-
-    searchSubmit.addEventListener("click", pesquisarProdutos);
-
-    // Também permite pesquisar apertando Enter.
-    searchInput.addEventListener("keydown", function (event) {
-
-        if (event.key === "Enter") {
-            pesquisarProdutos();
-        }
-    });
+// ----- Página do carrinho -----
+function desenharCarrinho(){
+  const alvo = $("#carrinho-conteudo"); if (!alvo) return;
+  const c = lerCarrinho(), ids = Object.keys(c);
+  if (!ids.length){
+    alvo.innerHTML = `<p style="margin-bottom:14px">Seu carrinho está vazio.</p><a class="btn" href="produtos.html">Continuar comprando</a>`;
+    return;
+  }
+  let sub = 0;
+  const itens = ids.map(id => {
+    const p = PRODUTOS.find(x => x.id == id), t = p.preco * c[id]; sub += t;
+    return `<div class="item"><div class="foto">🌸</div><div><b>${p.nome}</b><br>
+    <span class="qtd"><button data-dec="${id}">−</button> ${c[id]} <button data-inc="${id}">+</button></span>
+    <button class="remover" data-rem="${id}">Remover</button></div><b>${dinheiro(t)}</b></div>`;
+  }).join("");
+  const frete = sub >= 149 ? 0 : 19.9;
+  alvo.innerHTML = `<div class="carrinho"><div>${itens}<p style="margin-top:12px"><a class="remover" href="produtos.html">« Continuar comprando</a></p></div>
+  <aside class="resumo"><h3>Resumo do pedido</h3><div><span>Subtotal</span><span>${dinheiro(sub)}</span></div>
+  <div><span>Frete</span><span>${frete ? dinheiro(frete) : "Grátis"}</span></div>
+  <div><b>Total</b><b>${dinheiro(sub + frete)}</b></div><button class="btn" id="finalizar">Finalizar compra</button></aside></div>`;
 }
+desenharCarrinho();
 
-
-// 5. FILTRAR PRODUTOS POR CATEGORIA
-
-// Seleciona os botões de filtro.
-const filterButtons = document.querySelectorAll(".filter-button");
-
-if (filterButtons.length > 0) {
-
-    filterButtons.forEach(function (button) {
-
-        button.addEventListener("click", function () {
-
-            // Obtém a categoria escolhida.
-            const categoria = button.dataset.filter;
-
-            // Remove o destaque de todos os botões.
-            filterButtons.forEach(function (item) {
-                item.classList.remove("active");
-            });
-
-            // Destaca o botão selecionado.
-            button.classList.add("active");
-
-            let quantidade = 0;
-
-            // Percorre os cartões e verifica a categoria.
-            productCards.forEach(function (card) {
-
-                const categoriaProduto = card.dataset.category;
-
-                const corresponde =
-                    categoria === "todos" ||
-                    categoriaProduto === categoria;
-
-                card.classList.toggle("hidden", !corresponde);
-
-                if (corresponde) {
-                    quantidade++;
-                }
-            });
-
-            // Atualiza a quantidade exibida na página.
-            const productCount = document.getElementById("product-count");
-
-            if (productCount) {
-                productCount.textContent =
-                    quantidade + (quantidade === 1 ? " produto" : " produtos");
-            }
-
-            // Limpa a mensagem da pesquisa.
-            if (searchFeedback) {
-                searchFeedback.textContent = "";
-            }
-
-        });
-
-    });
-
-}
-
-
-// 6. BOTÕES DE ADICIONAR À SACOLA
-
-// Seleciona todos os botões de adicionar.
-const addButtons = document.querySelectorAll(".add-button");
-
-addButtons.forEach(function (button) {
-
-    button.addEventListener("click", function () {
-
-        // Obtém o nome do produto pelo atributo data-product.
-        const nomeProduto = button.dataset.product;
-
-        // Mostra uma mensagem confirmando a ação.
-        alert(nomeProduto + " foi adicionado à sua sacola!");
-
-    });
-
+// ----- Cliques gerais (adicionar, quantidade, abas do login) -----
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const d = b.dataset, c = lerCarrinho();
+  if (d.add){ c[d.add] = (c[d.add] || 0) + 1; salvarCarrinho(c); aviso("Adicionado ao carrinho!"); }
+  else if (d.inc || d.dec || d.rem){
+    const id = d.inc || d.dec || d.rem;
+    if (d.inc) c[id]++;
+    if (d.dec) c[id]--;
+    if (d.rem || c[id] <= 0) delete c[id];
+    salvarCarrinho(c); desenharCarrinho();
+  }
+  else if (b.id === "finalizar"){ salvarCarrinho({}); aviso("Pedido recebido! Obrigada pela compra."); desenharCarrinho(); }
+  else if (d.showForm){
+    document.querySelectorAll(".tab-button").forEach(t => t.classList.toggle("active", t.dataset.showForm === d.showForm));
+  }
 });
-
-
-// 7. FORMULÁRIO DE NOVIDADES
-
-const newsletterForm = document.getElementById("newsletter-form");
-
-if (newsletterForm) {
-
-    newsletterForm.addEventListener("submit", function (event) {
-
-        // Impede que a página seja recarregada.
-        event.preventDefault();
-
-        // Mostra uma mensagem de confirmação.
-        alert("Obrigada por se cadastrar na Fifth Bloom!");
-
-        // Limpa os campos do formulário.
-        newsletterForm.reset();
-
-    });
-
-}
-
-
-// 8. ANO AUTOMÁTICO NO RODAPÉ
-
-// Obtém o elemento que recebe o ano.
-const ano = document.getElementById("ano");
-
-if (ano) {
-
-    // Insere automaticamente o ano atual.
-    ano.textContent = new Date().getFullYear();
-
-}
+document.addEventListener("submit", e => {
+  if (e.target.id === "newsletter"){ e.preventDefault(); e.target.reset(); aviso("Obrigada por se cadastrar!"); }
+});
