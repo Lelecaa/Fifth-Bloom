@@ -109,9 +109,8 @@
         });
 
         document.querySelectorAll("[data-auth-link]").forEach((element) => {
-            element.textContent = user ? "Minha conta" : "Entrar";
-            element.href = user ? "carrinho.html" : "login.html";
-        });
+    element.hidden = !!user; // logada: esconde o "Entrar" (aparece "Olá, Nome!" e "Sair")
+});
 
         document.querySelectorAll("[data-logout]").forEach((element) => {
             element.hidden = !user;
