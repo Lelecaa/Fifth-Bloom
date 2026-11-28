@@ -82,3 +82,15 @@ h1,h2,h3{font-family:"Playfair Display",serif;text-transform:uppercase;line-heig
 .footer-bottom{text-align:center;padding:12px;font-size:12px;color:#777}
 #aviso{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--escuro);color:#fff;padding:10px 16px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
 #aviso.show{opacity:1}
+
+.migalha{font-size:12px;margin-bottom:16px;color:#777}
+.detalhe{display:grid;gap:24px}
+@media(min-width:850px){.detalhe{grid-template-columns:1fr 1fr}}
+.foto.grande{aspect-ratio:1;font-size:90px}
+.detalhe hr{border:0;border-top:2px solid var(--rosa);margin:12px 0}
+.lista{list-style:none;padding:0;margin:12px 0;display:grid;gap:6px;color:#666}
+.comprar{display:flex;gap:12px;align-items:center;margin:16px 0}
+.comprar .qtd{border:1px solid var(--borda);padding:6px 10px}
+.selos{display:grid;gap:8px;margin-top:24px;font-size:12px;text-align:center}
+@media(min-width:850px){.selos{grid-template-columns:repeat(3,1fr)}}
+.sobre p{max-width:640px;margin:0 auto 14px;text-align:center}
