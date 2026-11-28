@@ -94,3 +94,30 @@ h1,h2,h3{font-family:"Playfair Display",serif;text-transform:uppercase;line-heig
 .selos{display:grid;gap:8px;margin-top:24px;font-size:12px;text-align:center}
 @media(min-width:850px){.selos{grid-template-columns:repeat(3,1fr)}}
 .sobre p{max-width:640px;margin:0 auto 14px;text-align:center}
+
+/* ===== Ajustes ===== */
+html{-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{font-size:15px;overflow-x:hidden}
+img{max-width:100%}
+
+/* Menu (Início, Produtos...) sempre visível, no celular e no computador */
+.main-nav{display:flex;flex-direction:row;order:9;width:100%;gap:20px;overflow-x:auto;white-space:nowrap;padding:4px 0}
+.hamburguer{display:none}
+@media(min-width:850px){.main-nav{order:0;width:auto;margin:0 auto;overflow:visible}}
+
+/* Cabeçalho mais compacto no celular */
+.header-container{padding:8px 12px}
+.header-actions{gap:10px;font-size:11px}
+[data-user-name]{max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(min-width:850px){.header-actions{font-size:12px;gap:14px}[data-user-name]{max-width:none}}
+
+/* Produtos alinhados */
+.grade{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+@media(min-width:850px){.grade{grid-template-columns:repeat(4,minmax(0,1fr))}.produtos-layout .grade{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.produtos-layout>*{min-width:0}
+.produto{height:100%}
+.produto>a{display:block}
+.produto h3{min-height:2.6em}
+.produto p{min-height:4.5em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.produto .preco{margin-top:auto}
+.produto .btn{width:100%;text-align:center}
