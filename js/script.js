@@ -103,7 +103,7 @@ function desenharCarrinho(){
   let sub = 0;
   const itens = ids.map(id => {
     const p = PRODUTOS.find(x => x.id == id), t = p.preco * c[id]; sub += t;
-    return `<div class="item"><div class="foto">🌸</div><div><b>${p.nome}</b><br>
+    return `<div class="item"><div class="foto">${p.img ? `<img src="assets/${p.img}" alt="${p.nome}">` : "🌸"}</div><div><b>${p.nome}</b><br>
     <span class="qtd"><button data-dec="${id}">−</button> ${c[id]} <button data-inc="${id}">+</button></span>
     <button class="remover" data-rem="${id}">Remover</button></div><b>${dinheiro(t)}</b></div>`;
   }).join("");
