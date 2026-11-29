@@ -1,12 +1,12 @@
 
 const PRODUTOS = [
   {id:1, nome:"Base Velvet Skin", desc:"Base de cobertura leve a média com acabamento natural e aveludado.", preco:89.9, cat:"Maquiagem", img:"base-velvet.jpg"},
-  {id:2, nome:"Blush Rosa Pétale", desc:"Blush de acabamento delicado e natural, inspirado na suavidade das pétalas de flores.", preco:79.9, cat:"Maquiagem", img:"blush-rosa.svg"},
-  {id:3, nome:"Lumière Gloss", desc:"Gloss labial com brilho sofisticado e textura confortável.", preco:109.9, cat:"Maquiagem", img:"lumiere-gloss.svg"},
-  {id:4, nome:"Máscara Fleurs d’Or", desc:"Máscara para cílios com efeito alongador e volumoso.", preco:45.9, cat:"Maquiagem",img:"máscara-flores.svg"},
-  {id:5, nome:"Crème Bloom Suprême", desc:"Hidratante corporal premium com nutrição intensa e fragrância sofisticada.", preco:129.9, cat:"Hidratantes",img:"creme-bloom.svg"},
-  {id:6, nome:"Esfoliante Corporal", desc:"Remove células mortas e impurezas, deixando a pele mais lisa e uniforme.", preco:109.9, cat:"Corpo",img:"esfoliante.svg",top:1},
-  {id:7, nome:"Sun Bloom FPS 50", desc:"Protetor solar corporal com toque leve e hidratação prolongada.", preco:69.9, cat:"Corpo", img:"sun-bloom.svg"},
+  {id:2, nome:"Blush Rosa Pétale", desc:"Blush de acabamento delicado e natural, inspirado na suavidade das pétalas de flores.", preco:79.9, cat:"Maquiagem", img:"blush-rosa.jpg"},
+  {id:3, nome:"Lumière Gloss", desc:"Gloss labial com brilho sofisticado e textura confortável.", preco:109.9, cat:"Maquiagem", img:"lumiere-gloss.jpg"},
+  {id:4, nome:"Máscara Fleurs d’Or", desc:"Máscara para cílios com efeito alongador e volumoso.", preco:45.9, cat:"Maquiagem",img:"máscara-flores.jpg"},
+  {id:5, nome:"Crème Bloom Suprême", desc:"Hidratante corporal premium com nutrição intensa e fragrância sofisticada.", preco:129.9, cat:"Hidratantes",img:"creme-bloom.jpg"},
+  {id:6, nome:"Esfoliante Corporal", desc:"Remove células mortas e impurezas, deixando a pele mais lisa e uniforme.", preco:109.9, cat:"Corpo",img:"esfoliante.jpg",top:1},
+  {id:7, nome:"Sun Bloom FPS 50", desc:"Protetor solar corporal com toque leve e hidratação prolongada.", preco:69.9, cat:"Corpo", img:"sun-bloom.jpg"},
   {id:8, nome:"Creme Antidade", desc:"Creme facial que suaviza linhas finas e melhora a elasticidade da pele.", preco:89.9, cat:"Skincare",img:"creme antidade.svg", top:1},
   {id:9, nome:"Óleo Facial", desc:"Fórmula leve e iluminadora que proporciona um glow sutil e elegante.", preco:39.9, cat:"Skincare", img:"oleo facial.svg",top:1},
   {id:10, nome:"Sérum Ouro", desc:"Sérum nutritivo com ação antioxidante que ajuda a restaurar a vitalidade da pele.", preco:49.9, cat:"Skincare", img:"serum.svg",top:1}
