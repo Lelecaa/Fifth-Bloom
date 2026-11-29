@@ -7,7 +7,7 @@ const PRODUTOS = [
   {id:5, nome:"Crème Bloom Suprême", desc:"Hidratante corporal premium com nutrição intensa e fragrância sofisticada.", preco:129.9, cat:"Hidratantes"},
   {id:6, nome:"Esfoliante Corporal", desc:"Remove células mortas e impurezas, deixando a pele mais lisa e uniforme.", preco:109.9, cat:"Corpo", top:1},
   {id:7, nome:"Sun Bloom FPS 50", desc:"Protetor solar corporal com toque leve e hidratação prolongada.", preco:69.9, cat:"Corpo"},
-  {id:8, nome:"Creme Antidade", desc:"Creme facial que suaviza linhas finas e melhora a elasticidade da pele.", preco:89.9, cat:"Skincare", top:1},
+  {id:8, nome:"Creme Antidade", desc:"Creme facial que suaviza linhas finas e melhora a elasticidade da pele.", preco:89.9, cat:"Skincare",img:"creme antidade.svg", top:1},
   {id:9, nome:"Óleo Facial", desc:"Fórmula leve e iluminadora que proporciona um glow sutil e elegante.", preco:39.9, cat:"Skincare", top:1},
   {id:10, nome:"Sérum Ouro", desc:"Sérum nutritivo com ação antioxidante que ajuda a restaurar a vitalidade da pele.", preco:49.9, cat:"Skincare", top:1}
 ];
