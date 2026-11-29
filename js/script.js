@@ -1,6 +1,6 @@
 
 const PRODUTOS = [
-  {id:1, nome:"Base Velvet Skin", desc:"Base de cobertura leve a média com acabamento natural e aveludado.", preco:89.9, cat:"Maquiagem", img:"base-velvet.svg"},
+  {id:1, nome:"Base Velvet Skin", desc:"Base de cobertura leve a média com acabamento natural e aveludado.", preco:89.9, cat:"Maquiagem", img:"base-velvet.jpg"},
   {id:2, nome:"Blush Rosa Pétale", desc:"Blush de acabamento delicado e natural, inspirado na suavidade das pétalas de flores.", preco:79.9, cat:"Maquiagem", img:"blush-rosa.svg"},
   {id:3, nome:"Lumière Gloss", desc:"Gloss labial com brilho sofisticado e textura confortável.", preco:109.9, cat:"Maquiagem", img:"lumiere-gloss.svg"},
   {id:4, nome:"Máscara Fleurs d’Or", desc:"Máscara para cílios com efeito alongador e volumoso.", preco:45.9, cat:"Maquiagem",img:"máscara-flores.svg"},
