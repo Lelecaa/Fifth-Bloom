@@ -357,7 +357,7 @@
                     return;
                 }
 
-                window.location.href = "fifth.html";
+                window.location.href = "index.html";
 
             } catch (error) {
                 console.error("Erro no logout:", error);
